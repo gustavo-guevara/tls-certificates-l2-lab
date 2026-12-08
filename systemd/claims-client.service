@@ -1,0 +1,13 @@
+[Unit]
+Description=claims-client (Java, calls https://claims.internal:8443 every 5s)
+After=network.target nginx.service
+
+[Service]
+User=claimsapp
+Group=claimsapp
+ExecStart=/usr/bin/java -Djavax.net.ssl.trustStore=/opt/claims-client/truststore.p12 -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=PKCS12 -cp /opt/claims-client ClaimsClient
+Restart=on-failure
+SyslogIdentifier=claims-client
+
+[Install]
+WantedBy=multi-user.target

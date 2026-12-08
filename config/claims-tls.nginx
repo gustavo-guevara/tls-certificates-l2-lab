@@ -1,0 +1,10 @@
+# claims API over HTTPS (installed to /etc/nginx/sites-available/claims-tls)
+server {
+    listen 8443 ssl;
+    server_name claims.internal;
+
+    ssl_certificate     /etc/nginx/claims-tls/server.crt;   # leaf certificate + intermediate(s), in that order
+    ssl_certificate_key /etc/nginx/claims-tls/server.key;
+
+    location /health { default_type text/plain; return 200 "OK claims-api\n"; }
+}
